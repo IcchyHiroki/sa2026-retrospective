@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シグアジ2026感想談（5分LT）</title>
+<meta name="claude:search" content="A 10-slide, five-minute bilingual lightning talk (Japanese with English below) on what SIGGRAPH Asia 2026 taught about XR experience design. Arrow keys or clicks step through builds; each slide has its own link and a T key shows a five-minute timer. Plain white slides with venue photos, a bar chart, a 2-axis map of demos, a table-tennis narrative demo and an invitation to a February solo exhibition and a closing link to the full note report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 1920x1080基準。タイトル64px(=48pt)、本文32px(=24pt)以上。背景は --slide-bg に自作の画像を入れられる */
+:root{--bg:#e9e9e9;--paper:#fff;--ink:#111;--sub:#555;--accent:#0a5cc2;--mark:#cfe0f7;--slide-bg:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic",sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+.s{position:absolute;inset:0;background:var(--paper) var(--slide-bg) center/cover;padding:88px 110px 80px;display:none;flex-direction:column;gap:36px;overflow:hidden}
+.s.on{display:flex;animation:fade .45s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+h1,h2{margin:0;font-size:64px;line-height:1.15;font-weight:700}
+.en{display:block;color:var(--sub);font-weight:400;font-size:32px;line-height:1.3;margin-top:8px}
+p,li{font-size:32px;line-height:1.45;margin:0}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:26px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;flex:1;align-items:start}
+.ph{width:100%;object-fit:cover;border-radius:6px;display:block}
+.on .ph{animation:kb 14s ease-out both}@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1)}}
+.cap{font-size:32px;color:var(--sub);margin-top:10px}
+.k{background:linear-gradient(transparent 62%,var(--mark) 62%) no-repeat 0 0/0% 100%;transition:background-size .7s .25s ease}
+.on .k{background-size:100% 100%}
+.b{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.b.in{opacity:1;transform:none}
+.work{font-size:40px;font-weight:700}
+.work small{display:block;font-weight:400;font-size:32px;color:var(--sub);margin-top:6px}
+.big{font-size:52px;font-weight:700;line-height:1.3}
+.num{position:absolute;right:56px;bottom:36px;font-size:32px;color:var(--sub)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:16px;align-items:center;font-size:32px}
+.bar .t{height:34px;background:#eee;border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.dot{opacity:0;transform:scale(.4);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}.on .dot{opacity:1;transform:none}
+#secbar{position:fixed;left:0;right:0;top:0;display:flex;gap:0;z-index:4}
+#secbar span{flex:1;height:10px;background:#e3e3e3;transition:background .4s}
+#secbar span.done{background:#9db8e0}#secbar span.now{background:var(--accent)}
+#mode{position:fixed;right:16px;bottom:16px;font:700 20px/1 sans-serif;color:var(--sub);z-index:5}
+.ag .work{font-size:40px}
+#timer{position:fixed;left:0;bottom:0;height:8px;width:0;background:var(--accent);z-index:5;transition:width 1s linear}
+#timer.over{background:#d33}
+#clock{position:fixed;left:16px;bottom:16px;font:700 20px/1 sans-serif;color:var(--sub);z-index:5}
+[hidden]{display:none!important}
+p,li,h1,h2,td,th,figcaption,.work,.big{word-break:auto-phrase;text-wrap:pretty}
+h1,h2{text-wrap:balance}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 表紙 -->
+<section class="s" style="padding:0;flex-direction:row;gap:0">
+ <div style="flex:1.1;padding:110px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+  <h1 style="font-size:72px">今年のHCIを総括できる？<br>シグアジ 2026 感想談<span class="en" style="font-size:40px">What SIGGRAPH Asia 2026 taught me about XR experience design</span></h1>
+  <p>一倉弘毅 / Hiroki Ichikura</p>
+ </div>
+ <img class="ph" src="img/cjstage.jpg" alt="SIGGRAPH Asia 2026 の会場スクリーン" style="flex:1;height:1080px;border-radius:0">
+</section>
+
+<!-- 2 自己紹介（Canva版がベース） -->
+<section class="s" data-sec="0" style="gap:28px">
+ <h2>自己紹介<span class="en">About me</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:stretch">
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <img class="ph" src="img/me1.jpg" alt="Ebb WithinのブースでHMDを着けて体験する一倉" style="height:400px;object-position:62% 35%">
+   <img class="ph" src="img/me2.jpg" alt="ばけばけXRの紙カードとHMDが並ぶ展示机" style="height:270px;object-position:50% 60%">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <p class="big" style="font-size:56px;line-height:1.1">icchy<span class="en" style="color:var(--ink);font-size:36px">一倉 弘毅 / Hiroki Ichikura</span></p>
+   <p class="cap" style="margin:0">X：@icchy_yakumo　Instagram：icchy_0204</p>
+   <div id="roles" style="display:flex;flex-direction:column;gap:6px"></div>
+   <div class="b" style="border-top:3px solid var(--ink);padding-top:14px">
+    <p style="font-weight:700">活動コンセプト<span class="en" style="display:inline;margin-left:12px">Concept</span></p>
+    <p class="big" style="font-size:44px;line-height:1.25">令和の<span class="k">小泉八雲</span>を目指す！</p>
+    <p>Digital Re-storying で、人類が歴史を好きになる原体験を創る！</p>
+   </div>
+  </div>
+ </div>
+ <div class="num">2 / 10</div>
+</section>
+
+<!-- 3 一言で＋立場＋論文の傾向 -->
+<section data-sec="1" class="s">
+ <h2>SIGGRAPH Asia 2026 を一言で<span class="en">In one line</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px">
+  <div style="display:flex;flex-direction:column;gap:28px">
+   <p class="big" style="font-size:44px">CG・インタラクションの国際会議に、<br><span class="k">論文・デモ・アート・展示</span>が<br>4日間詰まった場<span class="en">Papers, demos, art and an expo — in 4 days</span></p>
+   <img class="ph" src="img/expo.jpg" alt="KLCCの展示会場" style="height:330px">
+   <p class="cap" style="margin:0">2026.12.1–4　KLCC, Kuala Lumpur<br>（初のマレーシア開催）</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:18px">
+   <p style="font-weight:700">何が多かったか：<br>技術論文は<span class="k">生成</span>、アートは<span class="k">リアルタイム</span>、ポスターは<span class="k">XR</span><span class="en">What each track focused on (share of papers)</span></p>
+   <table style="border-collapse:separate;border-spacing:6px 4px;font-size:32px;line-height:1.25;margin:-4px -6px">
+    <tr><th></th><th style="font-weight:400;color:var(--sub);padding:0 10px">技術論文<br>226</th><th style="font-weight:400;color:var(--sub);padding:0 10px">アート<br>30</th><th style="font-weight:400;color:var(--sub);padding:0 10px">ポスター<br>125</th></tr>
+    <tr><td style="padding:4px 14px 4px 0;white-space:nowrap">生成モデル（拡散・Flow）</td><td style="background:rgba(10,92,194,0.90);color:#fff;text-align:center;font-weight:700;padding:4px 0">44%</td><td style="background:rgba(10,92,194,0.27);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">10%</td><td style="background:rgba(10,92,194,0.23);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">8%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">物理シミュレーション</td><td style="background:rgba(10,92,194,0.55);color:#fff;text-align:center;font-weight:700;padding:4px 0">25%</td><td style="background:rgba(10,92,194,0.14);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">3%</td><td style="background:rgba(10,92,194,0.19);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">6%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">動画生成</td><td style="background:rgba(10,92,194,0.43);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">19%</td><td style="background:rgba(10,92,194,0.14);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">3%</td><td style="background:rgba(10,92,194,0.12);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">2%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">LLM・VLM・エージェント</td><td style="background:rgba(10,92,194,0.43);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">19%</td><td style="background:rgba(10,92,194,0.32);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">13%</td><td style="background:rgba(10,92,194,0.32);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">13%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">3D Gaussian Splatting</td><td style="background:rgba(10,92,194,0.38);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">16%</td><td style="background:rgba(10,92,194,0.08);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">0%</td><td style="background:rgba(10,92,194,0.27);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">10%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">リアルタイム</td><td style="background:rgba(10,92,194,0.30);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">12%</td><td style="background:rgba(10,92,194,0.51);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">23%</td><td style="background:rgba(10,92,194,0.32);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">13%</td></tr><tr><td style="padding:4px 14px 4px 0;white-space:nowrap">XR・VR・AR</td><td style="background:rgba(10,92,194,0.15);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">4%</td><td style="background:rgba(10,92,194,0.32);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">13%</td><td style="background:rgba(10,92,194,0.43);color:var(--ink);text-align:center;font-weight:700;padding:4px 0">19%</td></tr>
+   </table>
+   <p class="cap" style="margin:0">一倉による論文381本の語の出現集計<br>（近似値・1本が複数テーマに入る）</p>
+  </div>
+ </div>
+ <div class="num">3 / 10</div>
+</section>
+
+<!-- 3 デモの全体像 -->
+<section data-sec="2" data-opt class="s" style="gap:28px">
+ <h2>デモの全体像：HMDが主流、強いのは「物語」<span class="en">Headsets dominated — narrative made the difference</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px">
+  <div id="map" style="position:relative;height:600px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);margin-left:56px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+   <figure class="b" style="margin:0"><img class="ph" src="img/hmd.jpg" alt="HMDを着けて体験する様子" style="height:250px"><figcaption class="cap"><b>VR</b>（HMD Only）</figcaption></figure>
+   <figure class="b" style="margin:0"><img class="ph" src="img/robot.jpg" alt="手を導くロボット" style="height:250px"><figcaption class="cap"><b>現実</b>（Robot）</figcaption></figure>
+   <figure class="b" style="margin:0"><img class="ph" src="img/woven.jpg" alt="マレーの織物を使った展示" style="height:250px"><figcaption class="cap"><b>AR</b>（織物）</figcaption></figure>
+   <figure class="b" style="margin:0"><img class="ph" src="img/murm.jpg" alt="紙の鳥とタブレット" style="height:250px"><figcaption class="cap"><b>AR → VR</b>（紙の鳥）</figcaption></figure>
+   <p class="cap" style="grid-column:1/-1;margin:0">横軸：現実–仮想連続体（Milgram &amp; Kishino, 1994）<br>配置は一倉の主観</p>
+  </div>
+ </div>
+ <div class="num">4 / 10</div>
+</section>
+
+<!-- One More（卓球） -->
+<section data-sec="2" class="s" style="gap:30px">
+ <h2>動きが物語になる：One More<span class="en">An XR table tennis narrative — Yin-Ting Lu, Neng-Hao Yu (NTUST)</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:56px">
+  <figure style="margin:0"><img class="ph" id="om-media" src="img/onemore.jpg" alt="One Moreの作品ポスター" style="height:640px;object-position:center top"><figcaption class="cap">卓球のラリーで進むVR/MRの物語</figcaption></figure>
+  <div style="display:flex;flex-direction:column;gap:22px">
+   <div class="b" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+    <div style="background:#f3f6fb;border-top:6px solid #9db8e0;padding:18px 16px;border-radius:4px"><p style="font-weight:700;color:var(--accent)">振る</p><p>重圧の試合</p></div>
+    <div style="background:#f3f6fb;border-top:6px solid #9db8e0;padding:18px 16px;border-radius:4px"><p style="font-weight:700;color:var(--accent)">外す</p><p>1球のミスで<br>記憶の中へ</p></div>
+    <div style="background:#f3f6fb;border-top:6px solid #9db8e0;padding:18px 16px;border-radius:4px"><p style="font-weight:700;color:var(--accent)">励ます</p><p>過去の自分に<br>声をかける</p></div>
+    <div style="background:#f3f6fb;border-top:6px solid var(--accent);padding:18px 16px;border-radius:4px"><p style="font-weight:700;color:var(--accent)">受け取る</p><p>勝ち負けの<br>ないラリーへ</p></div>
+   </div>
+   <p class="cap" style="margin:0">Swing → Miss → Comfort → Receive</p>
+   <p class="b">スコアが<span class="k">巻き戻る</span>ほど、主人公の過去へ遡っていく<span class="en">Reversing scores lead you back into the protagonist's past</span></p>
+   <p class="b">操作を覚えさせず、<span class="k">体の動きがそのまま物語の動詞</span>になっている<span class="en">Your body's motions are the story's verbs</span></p>
+   <p class="b" style="border-left:6px solid var(--accent);padding-left:20px"><b>持ち帰り：</b>説明より先に、身体で物語へ入ってもらう<br>設計を個展で試したい<span class="en">Let visitors enter the story through their body first</span></p>
+  </div>
+ </div>
+ <div class="num">5 / 10</div>
+</section>
+
+<!-- 5 Murmuration -->
+<section data-sec="2" data-opt class="s">
+ <h2>言葉なしで導く：Murmuration<span class="en">Guiding without words</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+   <figure style="margin:0"><img class="ph" src="img/murm.jpg" alt="枠に紙の鳥を合わせる画面" style="height:560px"><figcaption class="cap">① 枠に鳥を合わせる</figcaption></figure>
+   <figure style="margin:0"><img class="ph" src="img/murm2.jpg" alt="鳴き声を吹き込む画面" style="height:560px"><figcaption class="cap">② 鳴き声を吹き込む</figcaption></figure>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:36px">
+   <p class="work b">手で折った紙の鳥が、<br>仮想の群れの一員として残り続ける<br>参加型インスタレーション<small>Paper birds become persistent virtual agents</small></p>
+   <p class="b"><span class="k">1画面に1手順</span>。言葉が分からなくても迷わない<span class="en">One step per screen — no one gets lost</span></p>
+   <p class="b" style="border-left:6px solid var(--accent);padding-left:20px"><b>持ち帰り：</b><br>デジタル展示を素通りしがちな世代にも、<br>1手順ずつなら届くかもしれない<span class="en">Step-by-step may reach visitors who usually walk past</span></p>
+  </div>
+ </div>
+ <div class="num">6 / 10</div>
+</section>
+
+<!-- 6 4DGS -->
+<section data-sec="3" class="s" style="gap:28px">
+ <h2>4DGS Workshop：Edit &amp; Capture<span class="en">Dell Technologies × 4DV.ai hands-on workshop</span></h2>
+ <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.55fr);gap:24px">
+  <figure style="margin:0"><img class="ph" src="img/rig.jpg" alt="多数のカメラが並ぶワークショップ会場" style="height:470px"><figcaption class="cap">撮影装置のある会場</figcaption></figure>
+  <figure style="margin:0"><img class="ph" src="img/cams.jpg" alt="450台のカメラを紹介するスライド" style="height:470px"><figcaption class="cap">"450 cameras"</figcaption></figure>
+  <figure style="margin:0"><img class="ph" src="img/queue.jpg" alt="撮影の整理券ページ" style="height:470px;object-position:top"><figcaption class="cap">Web整理券</figcaption></figure>
+ </div>
+ <ul style="flex-direction:row;gap:56px;list-style:none;padding:0">
+  <li class="b"><span class="k">Edit</span>：PCで4DGSを編集<span class="en">Edit 4DGS on a PC</span></li>
+  <li class="b"><span class="k">Capture</span>：自分も10秒撮影される<span class="en">Get captured for 10 s</span></li>
+  <li class="b">待ち時間まで<span class="k">設計</span>されていた<span class="en">Even the queue was designed</span></li>
+ </ul>
+ <p class="cap" style="margin:0">4DGS：複数のカメラ映像から、動く人や物を時間方向も含めて立体的に再構成する技術</p>
+ <div class="num">7 / 10</div>
+</section>
+
+<!-- 7 学び -->
+<section data-sec="4" class="s">
+ <h2>作り手として持ち帰ったこと<span class="en">What I took home as a maker</span></h2>
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px">
+  <p class="big b">1．没入は<span class="k">設計</span>するもの<span class="en">Immersion is designed, not given</span></p>
+  <p class="big b">2．そのインタラクションに<span class="k">意味</span>はあるか？<span class="en">Does each interaction mean something?</span></p>
+  <p class="big b">3．言葉が通じなくても<span class="k">迷わない誘導</span><span class="en">Guidance that works without words</span></p>
+  <p class="b" style="font-size:40px;font-weight:700;border-top:3px solid var(--ink);padding-top:28px">「どう伝えたか」は現地でしか学べない。<br><span class="k">国内や地域だけに目線を向ける</span>のは違うと感じた<span class="en">Only the venue teaches how it was told — don't look only at home</span></p>
+ </div>
+ <div class="num">8 / 10</div>
+</section>
+
+<!-- 8 個展の案内 -->
+<section data-sec="5" class="s">
+ <h2>この学びを、2月に日置の個展で試します<span class="en">I'll test these lessons at my solo exhibition in Hioki this February</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+  <div style="display:flex;flex-direction:column;gap:32px">
+   <p class="b"><b>日置市地域おこし協力隊 活動報告兼個展</b><span class="en">Activity report &amp; solo exhibition</span></p>
+   <p class="b">「気持ちいいまま帰らせない」。<br>来場者に<span class="k">問いを持ち帰ってもらう</span>展示に<span class="en">Visitors leave with a question, not just a good feeling</span></p>
+   <p class="b">子どもも、デジタル展示を素通りしがちな世代も、<br><span class="k">言葉に頼らず</span>入れる体験を<span class="en">Experiences anyone can enter — no words needed</span></p>
+  </div>
+  <div class="b" style="display:flex;flex-direction:column;gap:20px">
+   <div id="thumb" style="height:250px;border:3px dashed #9db8e0;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#9db8e0;letter-spacing:.04em">Coming soon</div>
+   <div style="background:#f3f6fb;padding:28px 36px;border-radius:6px;display:flex;flex-direction:column;gap:14px">
+    <p class="work" style="margin:0;font-size:36px">開催情報<small style="display:inline;margin-left:12px">Info</small></p>
+    <p>2027年2月6日（土）〜14日（日）<br>10:00〜16:00（9日間）</p>
+    <p>日日nova（鹿児島県日置市）</p>
+   </div>
+  </div>
+ </div>
+ <p class="b" style="font-size:40px;font-weight:700;border-top:3px solid var(--ink);padding-top:28px">Q．言葉が通じない場で、あなたの体験を導くものは何ですか？<span class="en">What guides your experience when words don't work?</span></p>
+ <div class="num">9 / 10</div>
+</section>
+
+<!-- 11 レポート（note） -->
+<section data-sec="5" class="s">
+ <h2>詳しいレポートは note に<span class="en">Full report on note</span></h2>
+ <div class="row" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
+  <div style="display:flex;flex-direction:column;gap:32px">
+   <p class="big">icchyの週報 #11：<br>SIGGRAPH Asia 2026 採択&amp;訪問記録</p>
+   <p>採択までの経緯、デモ、4DGSワークショップのことを<br>まとめています（随時更新）<span class="en">Acceptance story, demos and the 4DGS workshop</span></p>
+   <p class="cap" style="margin:0">note.com/icchy0204/n/n9e2913d59d3f</p>
+  </div>
+  <img src="img/note-qr.svg" alt="noteの記事へのQRコード" style="width:440px;height:440px;justify-self:center;background:#fff">
+ </div>
+ <p style="font-weight:700">ご清聴ありがとうございました<span class="en">Thank you!</span></p>
+ <div class="num">10 / 10</div>
+</section>
+
+
+</div>
+<div id="secbar"></div><div id="timer" hidden></div><div id="clock" hidden></div><div id="mode" hidden>短縮モード</div>
+
+<script>
+{
+const S=[...document.querySelectorAll('.s')],st=document.getElementById('stage');
+let i=0,k=0;
+const B=n=>[...S[n].querySelectorAll('.b')];
+const fit=()=>{const z=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${z})`};
+const paint=()=>{B(i).forEach((e,j)=>e.classList.toggle('in',j<k));
+ if(S[i].querySelector('#bars,#roles'))setTimeout(()=>S[i].querySelectorAll('#bars i,#roles i').forEach(e=>e.style.width=e.dataset.w),300)};
+const show=(n,atEnd)=>{n=Math.max(0,Math.min(S.length-1,n));
+ document.querySelectorAll('#bars i').forEach(e=>e.style.width=0);
+ i=n;k=atEnd?B(i).length:0;S.forEach((s,j)=>s.classList.toggle('on',j===i));paint();
+ if(location.hash!=='#p'+(i+1))history.replaceState(null,'','#p'+(i+1));typeof secPaint==='function'&&secPaint()};
+let short=false;
+const ok=n=>!(short&&S[n].hasAttribute('data-opt'));
+const step=(n,d)=>{n+=d;while(n>0&&n<S.length-1&&!ok(n))n+=d;return n};
+const next=()=>{if(k<B(i).length){k++;paint()}else if(i<S.length-1)show(step(i,1))};
+const prev=()=>{if(k>0){k--;paint()}else if(i>0)show(step(i,-1),true)};
+const bar=document.getElementById('secbar');bar.innerHTML='<span></span>'.repeat(5);
+const secPaint=()=>{const c=+(S[i].dataset.sec||0);[...bar.children].forEach((e,j)=>{e.className=j+1<c?'done':j+1===c?'now':''})};
+const fromHash=()=>{const m=location.hash.match(/^#p(\d+)$/);show(m?+m[1]-1:0,true)};
+// 5分タイマー（Tキーで表示・開始、もう一度でリセット）
+const tm=document.getElementById('timer'),ck=document.getElementById('clock');let t0=0,tid=0;
+const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);tm.style.width=Math.min(100,s/300*100)+'%';tm.classList.toggle('over',s>=300);ck.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / 5:00`};
+const timer=()=>{if(tid){clearInterval(tid);tid=0;tm.hidden=ck.hidden=true;return}t0=Date.now();tm.hidden=ck.hidden=false;tick();tid=setInterval(tick,1000)};
+addEventListener('resize',fit);addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(e.key)){next();e.preventDefault()}
+ else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(e.key)){prev();e.preventDefault()}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1,true);
+ else if(e.key==='t'||e.key==='T')timer();
+ else if(e.key==='s'||e.key==='S'){short=!short;document.getElementById('mode').hidden=!short}
+ else if(/^[1-5]$/.test(e.key)){const n=S.findIndex(x=>x.dataset.sec===e.key&&ok(S.indexOf(x)));if(n>=0)show(n)}
+ else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}}
+});
+addEventListener('click',e=>{if(e.target.closest('a'))return;e.clientX>innerWidth/2?next():prev()});
+// 2枚目：XRの出現割合（10分版と同じ集計）
+const R=[['鹿児島県日置市地域おこし協力隊',65],['エンジニア・デジタルクリエイター',20],['研究者（工学，HCI，文化論）',10],['イベント作り・設計者',5]];
+document.getElementById('roles').innerHTML=R.map(([n,x],j)=>`<div class="bar" style="grid-template-columns:minmax(0,1fr) 3.2em"><div><div style="font-size:32px;margin-bottom:2px">${n}</div><span class="t" style="display:block;height:22px"><i data-w="${x}%" style="background:${j?'#9db8e0':'var(--accent)'};transition-delay:${j*.15}s"></i></span></div><span style="align-self:end">${x}%</span></div>`).join('');
+// 2軸マップ（一倉の主観による配置）x:現実–仮想連続体（0=VR … 1=現実）/ y:0=技術検証,1=ストーリー性
+const W=[['Invisible Load',.02,.12],['Ebb Within',.04,.74],['OscilloVibe',.27,.38],['Stretched Reality',.3,.24],['One More',.1,.6],['Taixu Dreamscape',.44,.9],['Woven Narratives',.6,.78],['Murmuration',.63,.52,'',.05],['Guiding Hand',.8,.14,'Robot']];
+const AX=[['VR',0,'HMD Only'],['MR',.3,'HMD + 現実'],['AR',.6,'タブレット'],['現実',.86,'ロボット等']];
+document.getElementById('map').style.background='linear-gradient(90deg,rgba(10,92,194,.13) 0%,rgba(10,92,194,.08) 35%,rgba(10,92,194,.03) 65%,rgba(10,92,194,0) 100%)';
+document.getElementById('map').innerHTML=W.filter(w=>w[4]!=null).map(([n,x,y,t,x2])=>{const l=Math.min(x,x2),r=Math.max(x,x2);return `<div class="dot" style="position:absolute;left:${l*80+3}%;width:${(r-l)*80}%;bottom:calc(${y*84+4}% + 12px);border-top:3px dashed #8a9bb5;transition-delay:.9s"></div><div class="dot" style="position:absolute;left:calc(${x2*80+3}% - 1px);bottom:${y*84+4}%;width:26px;height:26px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px rgba(10,92,194,.15);transition-delay:1s"></div>`}).join('')+W.map(([n,x,y,tag,x2],j)=>`<div class="dot" style="position:absolute;left:${x*80+3}%;bottom:${y*84+4}%;display:flex;align-items:center;gap:12px;white-space:nowrap;transition-delay:${j*.12}s"><span style="width:26px;height:26px;border-radius:50%;box-sizing:border-box;${x2!=null?'background:#fff;border:4px solid var(--accent)':`background:${y>.5?'var(--accent)':'#999'};box-shadow:0 0 0 8px ${y>.5?'rgba(10,92,194,.15)':'rgba(0,0,0,.06)'}`};flex:none"></span><span style="font-size:32px;line-height:1.15">${n}${x2!=null?`<span style="position:absolute;left:38px;top:100%;font-size:32px;color:var(--sub)">AR → VR</span>`:''}${tag?`<br><span style="font-size:32px;color:var(--sub)">[${tag}]</span>`:''}</span></div>`).join('')+
+`<div style="position:absolute;left:0;right:0;top:100%;margin-top:14px;height:16px;border-radius:8px;background:linear-gradient(90deg,#0a3d8a,#5b8fd6 35%,#cfe0f7 65%,#fff 100%);box-shadow:inset 0 0 0 1px #ccd"></div>`+
+AX.map(([n,x,d])=>`<div style="position:absolute;left:${x*80+3}%;top:100%;margin-top:40px;line-height:1.15;white-space:nowrap"><span style="font-size:32px;font-weight:700">${n}</span><br><span style="font-size:32px;color:var(--sub)">${d}</span></div>`).join('')+
+`<div style="position:absolute;left:-16px;top:0;transform:translateX(-100%);font-size:32px;font-weight:700;writing-mode:vertical-rl;letter-spacing:.05em">ストーリー性</div>`+
+`<div style="position:absolute;left:-16px;bottom:0;transform:translateX(-100%);font-size:32px;color:var(--sub);writing-mode:vertical-rl;letter-spacing:.05em">技術検証</div>`+
+`<div style="position:absolute;left:-34px;top:230px;bottom:170px;width:4px;background:linear-gradient(0deg,#bbb,var(--accent))"><span style="position:absolute;left:-8px;top:-14px;border:10px solid transparent;border-bottom:14px solid var(--accent);border-top:0"></span></div>`;
+fit();fromHash();
+}
+</script>
+</body>
+</html>

@@ -1,34 +1,38 @@
-# SIGGRAPH Asia 2026 振り返り（一倉弘毅 / icchy）
+# SIGGRAPH Asia 2026 Retrospective (Hiroki Ichikura / icchy)
 
-SIGGRAPH Asia 2026（2026年12月1〜4日、KLCC, Kuala Lumpur）に参加した振り返りの資料置き場です。
+**English** | [日本語](README.ja.md)
 
-## 中身
+Materials from my visit to SIGGRAPH Asia 2026 (1–4 December 2026, KLCC, Kuala Lumpur). The slides and the paper analysis are written in Japanese; the slides also carry English subtitles.
 
-| フォルダ | 内容 | 開き方 |
+## Contents
+
+| Path | What it is | How to open |
 |---|---|---|
-| `index.html` | 入口のページ（GitHub Pages のトップ） | ブラウザで開く |
-| `slides/lt-5min/` | LT「今年のHCIを総括できる？ シグアジ 2026 感想談」のスライド（HTML） | `index.html` をブラウザで開く |
-| `papers/` | 論文381本（Technical 226 / Art 30 / Poster 125）の傾向分析と、1本ずつの要約（落合フォーマット） | `index.html` をブラウザで開く |
+| `index.html` | Landing page (top of the GitHub Pages site) | Open in a browser |
+| `slides/lt-5min/` | Lightning-talk slides: "Can we sum up this year's HCI? Notes from SIGGRAPH Asia 2026" (HTML) | Open `index.html` in a browser |
+| `papers/` | Trend analysis of 381 papers (Technical 226 / Art 30 / Poster 125) and a short summary of each paper (Ochiai format) | Open `index.html` in a browser |
 
-### スライドの操作
+Live site: https://icchyhiroki.github.io/sa2026-retrospective/ (once GitHub Pages is enabled)
 
-- `→` / `Space` / クリック：次へ　`←`：前へ
-- `F`：全画面　`T`：5分タイマー　`S`：短縮モード（補足スライドを飛ばす）
-- `1`〜`5`：各章の先頭へ移動
+### Slide controls
 
-## 論文分析について
+- `→` / `Space` / click: next　`←`: previous
+- `F`: full screen　`T`: 5-minute timer　`S`: short mode (skips optional slides)
+- `1`–`5`: jump to the start of each section
 
-- 論文の **PDF・図・本文は含めていません**。各論文の内容は、要約を一倉が日本語で書き直したものです。原典は ACM Digital Library を参照してください。
-- テーマの割合は、本文中の語の出現回数による近似です（技術論文・アートは5回以上、ポスターは3回以上で該当とみなし、1本が複数テーマに入る）。区分によって本文の長さが違うため、区分間の差は目安です。
-- 「次に読むべき論文」は引用の多い文献を自動で抜き出したもので、誤りを含む可能性があります。
-- 要約は概要・貢献・結論の抜き出しに基づいており、全文の精読ではありません。
+## About the paper analysis
 
-## 関連
+- **No PDFs, figures or full text of the papers are included.** Each paper's content is a short summary rewritten in Japanese by the author. Please refer to the ACM Digital Library for the original papers.
+- Theme shares are approximations based on word counts in each paper's text (a paper counts toward a theme if the term appears 5+ times in Technical and Art papers, or 3+ times in Posters; one paper can belong to several themes). Text length differs between tracks, so cross-track differences are indicative only.
+- "Papers to read next" were extracted automatically from frequently cited references and may contain errors.
+- Summaries are based on each paper's overview, contributions and conclusions, not a full close reading.
 
-- note：[icchyの週報 #11：SIGGRAPH Asia 2026 採択&訪問記録](https://note.com/icchy0204/n/n9e2913d59d3f)
-- X：[@icchy_yakumo](https://x.com/icchy_yakumo)
+## Related
 
-## 写真・ライセンス
+- note (Japanese): [icchy's weekly #11: SIGGRAPH Asia 2026 — acceptance and visit report](https://note.com/icchy0204/n/n9e2913d59d3f)
+- X: [@icchy_yakumo](https://x.com/icchy_yakumo)
 
-- スライド内の写真は一倉が会場で撮影したもの、または提供を受けたものです。写真の再利用はご遠慮ください。
-- 各作品・論文の権利は、それぞれの著者に帰属します。
+## Photos and rights
+
+- Photos in the slides were taken by the author at the venue or provided to him. Please do not reuse them. Faces of other attendees have been blurred or cropped out.
+- All works and papers belong to their respective authors.
